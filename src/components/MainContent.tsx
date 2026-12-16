@@ -65,6 +65,13 @@ const projects = [
     description: "A free, non-profit community platform connecting people with returnable bottles with volunteers who collect them. Built as a PWA with an Android app available on the Play Store, featuring real-time messaging, map discovery, and a robust gamification system. Around 120 users.",
     link: "https://bottlebuddy.hu",
     technologies: [".NET 10", "React", "SignalR", "Azure", "PWA", "Leaflet", "TanStack Query", "Web Push"],
+  },
+  {
+    title: "Homelab",
+    role: "Self-hosted home automation",
+    period: "Ongoing",
+    description: "Self-hosted home automation that runs most of my home: Home Assistant on Raspberry Pi, Zigbee2MQTT / MQTT, WireGuard VPN for remote access and a NAS, plus custom integrations such as syncing a BLE body scale to Garmin Connect.",
+    technologies: ["Home Assistant", "Raspberry Pi", "Zigbee2MQTT", "MQTT", "WireGuard", "Linux"],
   }
 ];
 
