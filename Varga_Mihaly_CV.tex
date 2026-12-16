@@ -5,9 +5,12 @@
 %	Version 3 (Dec 2026): two pages, aligned with the LinkedIn profile and mihaly-varga.com
 %	  - titles: Senior Software Engineer (HEITEC, BlackBelt), Software Development Engineer (Evosoft)
 %	  - corrected dates (Evosoft until Sep 2021, Soter-Line until Sep 2023, Elpro work ends Jan 2026)
-%	  - Elpro / SparePartsNow / Evosoft project details folded into the experience entries
+%	  - Elpro / client / Evosoft project details folded into the experience entries
 %	  - summary refocused on .NET + Azure + identity, with the application security direction
 %	  - 70-483 listed as a course (no Microsoft certification), English level stated as B2
+%	  - v3.2 PUBLIC: website version without client name and client-specific numbers;
+%	    the full version (with \ifpublicversion switch) lives in the Overleaf project
+%	  - v3.1: numbers (importers, feed size, apps, courses, tests, users), REST / unit testing / design patterns keywords
 %----------------------------------------------------------------------------------------
 
 \documentclass[9pt]{developercv}
@@ -73,7 +76,7 @@
 \begin{minipage}[t]{0.9\textwidth}
 	\vspace{-\baselineskip}
 
-	Senior software engineer with 10+ years in software: QA and test automation from 2015, .NET development since 2018, Azure since 2021. Builds cloud-native .NET systems on Azure, with hands-on identity and authorization work (OpenID Connect, OAuth 2.0, Keycloak). Cares about clean architecture, DDD and secure-by-design software; currently deepening his focus on application security. ISTQB Foundation certified.
+	Senior software engineer with 10+ years in software: QA and test automation from 2015, .NET development since 2018, Azure since 2021. Build cloud-native .NET systems on Azure, with hands-on identity and authorization work (OpenID Connect, OAuth 2.0, Keycloak). Focus on clean architecture, DDD and secure-by-design software; currently deepening expertise in application security. ISTQB Foundation certified.
 
 \end{minipage}
 \hfill
@@ -87,13 +90,13 @@
 \begin{minipage}[t]{0.9\textwidth}
 	\vspace{-\baselineskip}
 
-	\textbf{Backend:} C\# · .NET 10 / 8 · ASP.NET Core · Entity Framework Core · Azure Durable Functions · SignalR · RabbitMQ · WPF · WCF \\
+	\textbf{Backend:} C\# · .NET 10 / 8 · ASP.NET Core · REST APIs · Entity Framework Core · Azure Durable Functions · SignalR · RabbitMQ · WPF · WCF · design patterns \\
 	\textbf{Cloud \& DevOps:} Microsoft Azure (App Service, Functions, Azure SQL, Storage) · Pulumi · Azure DevOps · GitLab \\
 	\textbf{Security \& identity:} OAuth 2.0 · OpenID Connect · Keycloak · Azure Key Vault · Managed Identities · secure coding in C\# \\
 	\textbf{Frontend:} React · TypeScript · \nokern{TanStack} Query · PWA \\
 	\textbf{Data:} Microsoft SQL Server / Azure SQL · MongoDB · Elasticsearch \\
 	\textbf{AI-assisted engineering:} Claude Code · agent skills · MCP integrations · AI code review \\
-	\textbf{Testing:} xUnit · Moq · NSubstitute · FluentAssertions · Cypress · UI test automation
+	\textbf{Testing:} unit testing · xUnit · Moq · NSubstitute · FluentAssertions · Cypress · UI test automation
 
 \end{minipage}
 
@@ -109,8 +112,8 @@
 		{Jan 2026 -- \\ Present}
 		{Senior Software Engineer}
 		{HEITEC Hungary Kft.}
-		{Outsourced senior engineer for SparePartsNow, a distributed German B2B e-commerce platform. \\
-		\bul Build and operate cloud-native .NET 10 services on Azure: ASP.NET Core APIs, Durable Functions orchestrations, EF Core / Azure SQL; responsible for the end-to-end integrity of long-running, data-heavy workflows in production. \\
+		{Outsourced senior engineer on a client's distributed B2B e-commerce platform. \\
+		\bul Build and operate cloud-native .NET 10 services on Azure: ASP.NET Core REST APIs, Durable Functions orchestrations, EF Core / Azure SQL; responsible for the end-to-end integrity of long-running, data-heavy workflows in production. \\
 		\bul Infrastructure as code with Pulumi, CI/CD in Azure DevOps; occasional Python / Azure Databricks and TypeScript work in a polyglot codebase. \\
 		\bul AI-first workflow with Claude Code in Azure DevOps: automated AI review on every pull request, reusable agent skills, MCP integrations and guardrails for AI-written code.}
 
@@ -121,14 +124,14 @@
 		{Client: ELPRO-BUCHS AG (Switzerland) -- platform for monitoring, auditing and alarming on sensor data (temperature, humidity, differential pressure); international SAFe team of 10. \\
 		\bul Built new web applications and modernized legacy systems: .NET 8, ASP.NET Core, EF Core, SQL Server, MongoDB, RabbitMQ and React / TypeScript on Azure PaaS. \\
 		\bul Migrated authentication to OpenID Connect / OAuth 2.0. \\
-		\bul Designed and built a Keycloak-based authorization service for identities, groups, roles and permissions -- architecture, data model, APIs and parts of the React UI. \\
+		\bul Designed and built a Keycloak-based authorization service for identities, groups, roles and permissions, used by 6 enterprise applications -- architecture, data model, APIs and parts of the React UI. \\
 		\bul Maintained and extended WPF desktop clients.}
 
 	\entry
 		{Sep 2022 -- \\ Sep 2023}
 		{.NET Instructor}
 		{Soter-Line Educational Center}
-		{Designed and taught courses on .NET and software design, with an emphasis on design patterns.}
+		{Designed and taught 2 courses on .NET and software design, with an emphasis on design patterns, for about 30 students.}
 
 	\entry
 		{Jun 2018 -- \\ Sep 2021}
@@ -136,7 +139,7 @@
 		{Evosoft Hungary Kft.}
 		{Test-Infrastructure team of 8 building UI test automation tooling for Siemens TIA Portal, the engineering software for Siemens PLCs. \\
 		\bul Built a WPF / MVVM recorder that captures UI controls via Microsoft Active Accessibility (MSAA) and lets testers compose complex UI functional tests. \\
-		\bul Built the C\# interpreter that executes the XML-defined test scenarios against the TIA Portal UI and exports the results. \\
+		\bul Built the C\# interpreter that executes the XML-defined test scenarios (around 100 automated UI tests) against the TIA Portal UI and exports the results. \\
 		\bul Maintained the WPF / WCF test-scenario editor and .NET Web API services.}
 
 	\entry
@@ -164,7 +167,7 @@
 		{Dec 2025 -- \\ Present}
 		{BottleBuddy -- Founder \& Lead Developer}
 		{\href{https://bottlebuddy.hu}{bottlebuddy.hu}}
-		{Free, non-profit community platform that connects people who have returnable bottles with volunteers who collect them. PWA plus an Android app on Google Play, with real-time messaging, map-based discovery, web push and gamification. \\
+		{Free, non-profit community platform that connects people who have returnable bottles with volunteers who collect them. PWA plus an Android app on Google Play, with real-time messaging, map-based discovery, web push and gamification; around 120 users. \\
 		\textbf{Stack:} .NET 10 · ASP.NET Core · SignalR · React · \nokern{TanStack} Query · Leaflet · Azure · SQL Server}
 \end{entrylist}
 
