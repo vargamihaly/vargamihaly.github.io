@@ -1,5 +1,35 @@
+%----------------------------------------------------------------------------------------
+%	Compile with LuaLaTeX (or XeLaTeX), NOT pdfLaTeX: the OpenType fonts then get proper
+%	Unicode mappings, so PDF parsers (pypdf, pdfminer, Poppler) read digits and ligatures.
+%
+%	Version 3 (Dec 2026): two pages, aligned with the LinkedIn profile and mihaly-varga.com
+%	  - titles: Senior Software Engineer (HEITEC, BlackBelt), Software Development Engineer (Evosoft)
+%	  - corrected dates (Evosoft until Sep 2021, Soter-Line until Sep 2023, Elpro work ends Jan 2026)
+%	  - Elpro / SparePartsNow / Evosoft project details folded into the experience entries
+%	  - summary refocused on .NET + Azure + identity, with the application security direction
+%	  - 70-483 listed as a course (no Microsoft certification), English level stated as B2
+%----------------------------------------------------------------------------------------
+
 \documentclass[9pt]{developercv}
 \usepackage{graphicx}
+
+\hypersetup{
+	pdftitle={Mihály Varga - Senior Software Engineer - CV},
+	pdfauthor={Mihály Varga},
+	pdfsubject={Curriculum Vitae},
+	pdfkeywords={.NET, C\#, ASP.NET Core, Entity Framework Core, Azure, Azure Durable Functions, React, TypeScript, SQL Server, OAuth 2.0, OpenID Connect, Keycloak, Application Security, Claude Code}
+}
+
+% No hyphenation: keeps keywords in one piece for parsers
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=3em
+
+% Turns off kerning for a word, so pypdf does not insert a space inside it (e.g. "Io T")
+\newcommand{\nokern}[1]{{\ifdefined\addfontfeature\addfontfeature{Kerning=Off}\fi#1}}
+
+% Bullet line inside an entry description
+\newcommand{\bul}{\textbullet\ }
 
 %----------------------------------------------------------------------------------------
 
@@ -9,51 +39,63 @@
 %	TITLE AND CONTACT INFORMATION
 %----------------------------------------------------------------------------------------
 
-\begin{minipage}[t]{0.45\textwidth} % 45% of the page width for name
-	\vspace{-\baselineskip} % Required for vertically aligning minipages
-	
-	% If your name is very short, use just one of the lines below
-	% If your name is very long, reduce the font size or make the minipage wider and reduce the others proportionately
-	
-		\includegraphics[width=4cm, height=4cm]{me.jpg} \\
-	\colorbox{black}{{\HUGE\textcolor{white}{\textbf{\MakeUppercase{Mihály}}}}} % First name
-	
-	\colorbox{black}{{\HUGE\textcolor{white}{\textbf{\MakeUppercase{Varga}}}}} % Last name
-	
+\begin{minipage}[t]{0.45\textwidth}
+	\vspace{-\baselineskip}
+
+	\includegraphics[width=4cm, height=4cm]{me.jpg} \\
+	\colorbox{black}{{\HUGE\textcolor{white}{\textbf{\nokern{\MakeUppercase{Mihály}}}}}}
+
+	\colorbox{black}{{\HUGE\textcolor{white}{\textbf{\nokern{\MakeUppercase{Varga}}}}}}
+
 	\vspace{6pt}
-	
-	{\huge Senior Software Engineer} % Career or current job title
+
+	{\huge Senior Software Engineer}
 \end{minipage}
-\begin{minipage}[t]{0.299\textwidth} % 27.5% of the page width for the first row of icons
-	\vspace{-\baselineskip} % Required for vertically aligning minipages
-	
-	% The first parameter is the FontAwesome icon name, the second is the box size and the third is the text
-	% Other icons can be found by referring to fontawesome.pdf (supplied with the template) and using the word after \fa in the command for the icon you want
+\begin{minipage}[t]{0.299\textwidth}
+	\vspace{-\baselineskip}
 
-	\icon{Phone}{12}{+36 20 41 77 205}\\
-    	\icon{Linkedin}{12}{\href{https://www.linkedin.com/in/mihalyvargadev/}{mihalyvargadev}}\\
-	\icon{At}{10}{\href{mailto:contact@mihaly-varga.com}{contact@mihaly-varga.com}}\\	
+	% Icons are decorative only: every line also states in plain text what it is
+	\icon{Linkedin}{12}{\href{https://www.linkedin.com/in/mihalyvargadev/}{linkedin.com/in/mihalyvargadev}}\\
+	\icon{At}{10}{\href{mailto:contact@mihaly-varga.com}{contact@mihaly-varga.com}}\\
+	\icon{Globe}{12}{\href{https://mihaly-varga.com}{mihaly-varga.com}}\\
+	\icon{MapMarker}{12}{Budapest, Hungary}\\
 
 \end{minipage}
-
 
 \vspace{0.5cm}
 
 %----------------------------------------------------------------------------------------
-%	INTRODUCTION, SKILLS AND TECHNOLOGIES
+%	SUMMARY
 %----------------------------------------------------------------------------------------
 
-\cvsect{Who Am I?}
+\cvsect{Summary}
 
-\begin{minipage}[t]{0.9\textwidth} % 40% of the page width for the introduction text
-	\vspace{-\baselineskip} % Required for vertically aligning minipages
-	
-	Senior software engineer with 10+ years designing cloud-native enterprise solutions. Specialized in .NET 10, Azure, and modern architectures. Proven track record in delivering mission-critical applications for industrial IoT and data processing within SAFe agile environments. ISTQB Foundation certified.
+\begin{minipage}[t]{0.9\textwidth}
+	\vspace{-\baselineskip}
 
+	Senior software engineer with 10+ years in software: QA and test automation from 2015, .NET development since 2018, Azure since 2021. Builds cloud-native .NET systems on Azure, with hands-on identity and authorization work (OpenID Connect, OAuth 2.0, Keycloak). Cares about clean architecture, DDD and secure-by-design software; currently deepening his focus on application security. ISTQB Foundation certified.
 
 \end{minipage}
-\hfill % Whitespace between
+\hfill
 
+%----------------------------------------------------------------------------------------
+%	SKILLS (everything here also appears in the experience/projects below)
+%----------------------------------------------------------------------------------------
+
+\cvsect{Skills}
+
+\begin{minipage}[t]{0.9\textwidth}
+	\vspace{-\baselineskip}
+
+	\textbf{Backend:} C\# · .NET 10 / 8 · ASP.NET Core · Entity Framework Core · Azure Durable Functions · SignalR · RabbitMQ · WPF · WCF \\
+	\textbf{Cloud \& DevOps:} Microsoft Azure (App Service, Functions, Azure SQL, Storage) · Pulumi · Azure DevOps · GitLab \\
+	\textbf{Security \& identity:} OAuth 2.0 · OpenID Connect · Keycloak · Azure Key Vault · Managed Identities · secure coding in C\# \\
+	\textbf{Frontend:} React · TypeScript · \nokern{TanStack} Query · PWA \\
+	\textbf{Data:} Microsoft SQL Server / Azure SQL · MongoDB · Elasticsearch \\
+	\textbf{AI-assisted engineering:} Claude Code · agent skills · MCP integrations · AI code review \\
+	\textbf{Testing:} xUnit · Moq · NSubstitute · FluentAssertions · Cypress · UI test automation
+
+\end{minipage}
 
 %----------------------------------------------------------------------------------------
 %	EXPERIENCE
@@ -62,165 +104,138 @@
 \cvsect{Experience}
 
 \begin{entrylist}
-	
-    \entry
-    {Jan. 2026-Present}
-    {Senior Software Engineer}
-    {HEITEC Hungary Kft.}
-    {External backend developer for SparePartsNow, a distributed B2B e-commerce platform. Building and operating cloud-native .NET 10 services on Azure --- Durable Functions orchestrations, ASP.NET Core APIs, EF Core / Azure SQL --- with responsibility for the end-to-end integrity of long-running, data-heavy workflows and for production reliability across the platform. Working in an AI-first workflow with Claude Code integrated into Azure DevOps: automated AI review on every pull request, reusable agent skills and guardrails for AI-written code.}
 
 	\entry
-    {Sep. 2021 -\\ Jan. 2026}
-    {Senior Software Engineer}
-    {BlackBelt Technology Kft.}
-    {Client: ELPRO-BUCHS AG (Switzerland). Built new web applications and modernized legacy systems in an international SAFe team using .NET 8, React, RabbitMQ and Azure. Migrated authentication to OpenID Connect / OAuth 2.0 and designed and built a Keycloak-based authorization service for identities, groups and permissions.}
+		{Jan 2026 -- \\ Present}
+		{Senior Software Engineer}
+		{HEITEC Hungary Kft.}
+		{Outsourced senior engineer for SparePartsNow, a distributed German B2B e-commerce platform. \\
+		\bul Build and operate cloud-native .NET 10 services on Azure: ASP.NET Core APIs, Durable Functions orchestrations, EF Core / Azure SQL; responsible for the end-to-end integrity of long-running, data-heavy workflows in production. \\
+		\bul Infrastructure as code with Pulumi, CI/CD in Azure DevOps; occasional Python / Azure Databricks and TypeScript work in a polyglot codebase. \\
+		\bul AI-first workflow with Claude Code in Azure DevOps: automated AI review on every pull request, reusable agent skills, MCP integrations and guardrails for AI-written code.}
 
 	\entry
-		{Sep. 2022 -\\ Sep. 2023}
+		{Sep 2021 -- \\ Jan 2026}
+		{Senior Software Engineer}
+		{BlackBelt \nokern{Technology} Kft.}
+		{Client: ELPRO-BUCHS AG (Switzerland) -- platform for monitoring, auditing and alarming on sensor data (temperature, humidity, differential pressure); international SAFe team of 10. \\
+		\bul Built new web applications and modernized legacy systems: .NET 8, ASP.NET Core, EF Core, SQL Server, MongoDB, RabbitMQ and React / TypeScript on Azure PaaS. \\
+		\bul Migrated authentication to OpenID Connect / OAuth 2.0. \\
+		\bul Designed and built a Keycloak-based authorization service for identities, groups, roles and permissions -- architecture, data model, APIs and parts of the React UI. \\
+		\bul Maintained and extended WPF desktop clients.}
+
+	\entry
+		{Sep 2022 -- \\ Sep 2023}
 		{.NET Instructor}
 		{Soter-Line Educational Center}
-		{{Design and instructed courses on .NET and software development, emphasizing design patterns. } \\ }
+		{Designed and taught courses on .NET and software design, with an emphasis on design patterns.}
+
 	\entry
-		{Jun. 2018 -\\ Sep. 2021}
+		{Jun 2018 -- \\ Sep 2021}
 		{Software Development Engineer}
 		{Evosoft Hungary Kft.}
-		{Built UI test automation tooling for Siemens TIA Portal in an 8-person Test-Infrastructure team: a WPF/MVVM action recorder based on Microsoft Active Accessibility (MSAA), a C\# interpreter that runs XML-defined test scenarios against the TIA Portal UI, and the WPF/WCF test-scenario editor.}
+		{Test-Infrastructure team of 8 building UI test automation tooling for Siemens TIA Portal, the engineering software for Siemens PLCs. \\
+		\bul Built a WPF / MVVM recorder that captures UI controls via Microsoft Active Accessibility (MSAA) and lets testers compose complex UI functional tests. \\
+		\bul Built the C\# interpreter that executes the XML-defined test scenarios against the TIA Portal UI and exports the results. \\
+		\bul Maintained the WPF / WCF test-scenario editor and .NET Web API services.}
+
 	\entry
-		{Feb 2017-Jun.2018\\}
-		{Software test automation engineer}
+		{Feb 2017 -- \\ Jun 2018}
+		{Software Test Automation Engineer}
 		{Evosoft Hungary Kft.}
-		{Developed and maintained the test environment for automating integration and smoke tests. Focused on designing and sustaining innovative automated tests for Siemens' widely-used TIA Portal software.}
+		{Improved the existing automation environment and designed new automated tests for Siemens TIA Portal; built and maintained the test environment for its integration and smoke tests.}
+
 	\entry
-		{Sep 2015-Feb 2017\\}
+		{Sep 2015 -- \\ Feb 2017}
 		{Software QA Analyst}
-		{star/Trac Supply chain solution GmbH}
-		{I was responsible for drafting detailed test plans and executing functionality tests. Conducted performance benchmark evaluations to confirm system stability and compatibility.}
-		
+		{star/trac supply chain solutions GmbH}
+		{Drafted end-to-end test plans and ran functional, stability and performance tests for a logistics execution system used by chemical companies.}
+
 \end{entrylist}
 
 %----------------------------------------------------------------------------------------
 %	PROJECTS
 %----------------------------------------------------------------------------------------
-\pagebreak
-\cvsect{Projects}
 
-\begin{entrylist}
-    \entry
-    {Dec. 2025-Present}
-    {BottleBuddy - Founder \& Lead Developer}
-    {}
-    {A Hungary-focused non-profit platform connecting bottle owners with volunteers to promote recycling. Built as a PWA with an Android app available in the Play Store and real-time features. \\
-    \textbf{Used technologies:} .NET 10 · React · SignalR · Azure · PWA · Leaflet · TanStack Query · Web Push · SQL Server}
-
-    \entry
-    {Jan. 2026-Present}                                                                                                                             {SparePartsNow - B2B E-Commerce Platform}                                                                                                        {}                                                                                                                                              {A distributed B2B e-commerce platform for industrial spare parts, built as a polyglot                                                           solution: .NET services and Azure Durable Functions on the backend, Next.js storefront                                                          and admin applications on the frontend, Elasticsearch for search and Azure SQL for                                                              persistence. \\
-     \textbf{Used technologies:} .NET 10 · C\# 14 · Azure Durable Functions · ASP.NET Core ·                                                        Entity Framework Core · Azure SQL · Elasticsearch · Pulumi · Azure DevOps · TypeScript ·                                                       Cypress · xUnit · NSubstitute · FluentAssertions}
-
-	\entry
-		{Sep. 2021 -\\ Jan. 2026}
-		{Elpro - Business related Products}
-		{}
-		{With my agile team of 10 international engineers, we designed and developed various web applications using C\# and the latest .NET frameworks (.NET 8) for the backend, MSSQL Server (through Entity Framework Core 7 ORM) and MongoDB for persistence, React.js 18.2.0 and TypeScript for the frontend, and Microsoft Azure cloud environment as the hosting platform. \\
-
-These software products focused on managing different sensors to detect physical units such as temperature, air humidity, differential pressure, etc. They are used to monitor, display, audit, log, calibrate, and archive sensor data, as well as create alarms and send messages. I also worked on modernizing authentication and authorization of these apps using OpenID Connect and OAuth2.0. \\
-
-From the Microsoft Azure platform, we used PaaS components, mainly App Services, Function Apps, Azure SQL, Storage Accounts (for static web apps and storing files), Key Vaults, Managed Identities, etc. \\ \\
-\textbf{Used technologies:} .NET 8 · .NET 7 · .NET 6 · React · OAuth 2.0 · OpenID Connect · ASP.NET Web API · TypeScript · .NET Framework · .NET Core · Microsoft Azure · ASP.NET Core · C\# · ASP.NET MVC · Microsoft SQL Server · .NET · MongoDB · Windows Presentation Foundation (WPF)}
-
-\entry
-		{Sep. 2023 -\\ Jan. 2026}
-		{Elpro - Authorization service}
-		{}
-		{An authorization system that handles user identities, group memberships and permissions across applications, aligned with organizational structures and user roles. Its data model covers users, groups, functions, roles and permissions, and links groups to specific application functions.  \\
-        My role involved setting up the solution architecture, database modeling, creating endpoints and services, integrating Keycloak for authentication, and collaborating on frontend development using React. \\
-
-\textbf{Used technologies:}  C\# 11 · .NET 8 · ASP.NET Core Web API · Microsoft SQL Server · Microsoft Azure · React v.18 · Keycloak v.26 · OAuth 2.0 · OpenID Connect · AutoMapper · Swashbuckle · Gitlab · xUnit · MoQ · FluentAssertions }
-
-\end{entrylist}
+\cvsect{Side project}
 
 \begin{entrylist}
 	\entry
-		{Jan 2019 - Jan 2021}
-		{Evosoft - Multiple Software Products}
-		{}
-		{During my tenure at Evosoft, I developed a suite of applications focusing on test automation for Siemens's TIA Portal. \\
-
-\textbf{Action Creator}: A WPF desktop application following the MVVM pattern, utilizing Microsoft's MSAA library to capture and assign actions to UI controls. This tool enabled testers to create intricate UI-based functional tests. \\
-
-\textbf{TAI Frontend}: A WPF application that served to create and manage test scenarios. It allowed the arrangement of test steps into complex actions, seamlessly integrating with the Action Creator project. \\
-
-\textbf{TAInterpreter}: A C\# console application that functions as a test framework. Interprets XML-defined actions from the Action Creator project, utilizing the MSAA Microsoft library to interact with the TIA Portal's UI. The framework executes these actions, simulating user interactions, and exports the results of the test runs for analysis and review. \\
-
- \textbf{Skills:} WPF · .NET Core · WCF · Microsoft SQL Server }
- 
+		{Dec 2025 -- \\ Present}
+		{BottleBuddy -- Founder \& Lead Developer}
+		{\href{https://bottlebuddy.hu}{bottlebuddy.hu}}
+		{Free, non-profit community platform that connects people who have returnable bottles with volunteers who collect them. PWA plus an Android app on Google Play, with real-time messaging, map-based discovery, web push and gamification. \\
+		\textbf{Stack:} .NET 10 · ASP.NET Core · SignalR · React · \nokern{TanStack} Query · Leaflet · Azure · SQL Server}
 \end{entrylist}
 
 %----------------------------------------------------------------------------------------
 %	EDUCATION
 %----------------------------------------------------------------------------------------
-\pagebreak
+
 \cvsect{Education}
 
 \begin{entrylist}
 	\entry
-		{2010 - 2014}
-		{Computer Scientist | BsC}
+		{2010 -- 2014}
+		{BSc in Computer Science (Programtervező informatikus)}
 		{University of Nyíregyháza}
-		
+		{}
 \end{entrylist}
 
-\cvsect{Courses}
+\cvsect{Certifications \& Courses}
 
 \begin{entrylist}
-    \entry
-        {2020}
-        {\href{https://www.scademy.com/courses/cl-ans}{Secure desktop application development in C\#}}
-        {SCADEMY}
-        {}
-    \entry
-        {2019}
-        {Programming in C\# (70-483) – course}
-        {}
-        {}
-    \entry
-        {2018}
-        {\href{https://astqb.org/certifications/foundation-level-certification/}{ISTQB Foundation Level}}
-        {ISTQB}
-        {}
+	\entry
+		{2020}
+		{\href{https://www.scademy.com/courses/cl-ans}{Secure desktop application development in C\#} -- course}
+		{SCADEMY}
+		{}
+	\entry
+		{2019}
+		{Programming in C\# (70-483) -- course}
+		{}
+		{}
+	\entry
+		{2018}
+		{\href{https://astqb.org/certifications/foundation-level-certification/}{ISTQB Foundation Level} -- certification}
+		{ISTQB}
+		{}
 \end{entrylist}
-	
 
 %----------------------------------------------------------------------------------------
 %	ADDITIONAL INFORMATION
 %----------------------------------------------------------------------------------------
 
 \begin{minipage}[t]{0.3\textwidth}
-	\vspace{-\baselineskip} % Required for vertically aligning minipages
+	\vspace{-\baselineskip}
 
-	\cvsect{Soft skills}
-    \\ Driver License ( B )
+	\cvsect{Languages}
+
+	\raggedright
+	\textbf{Hungarian} -- native \\
+	\textbf{English} -- B2 (state exam), \\ professional working proficiency
 \end{minipage}
 \hfill
 \begin{minipage}[t]{0.3\textwidth}
-	\vspace{-\baselineskip} % Required for vertically aligning minipages
-	
+	\vspace{-\baselineskip}
+
+	\cvsect{Other}
+
+	\raggedright
+	Teaching \& mentoring (.NET instructor) \\
+	International SAFe teams \\
+	Driving licence (category B)
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.3\textwidth}
+	\vspace{-\baselineskip}
+
 	\cvsect{Hobbies}
- 
-	\textbf{Dog Training \& Outdoor Fun:} Spending time outdoors with my dog and training sessions. \\
-\textbf{Reading:} Diving into books on psychology, astrophysics, and ethology. \\
-\textbf{Sports:} Staying active and engaged in various sports.
-\end{minipage}
-\hfill
-\begin{minipage}[t]{0.3\textwidth}
-	\vspace{-\baselineskip} % Required for vertically aligning minipages
-	
-	
-   	\cvsect{Languages}
-	
-	\textbf{Hungarian} - native\\
-	\textbf{English} - proficient\\
-	
-	
+
+	\raggedright
+	Training my dog and the outdoors \\
+	Books on psychology, astrophysics and ethology \\
+	Hiking, skiing, cycling, weightlifting
 \end{minipage}
 
 %----------------------------------------------------------------------------------------
