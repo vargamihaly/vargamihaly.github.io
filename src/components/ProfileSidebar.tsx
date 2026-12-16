@@ -74,13 +74,13 @@ export function ProfileSidebar() {
                     </a>
 
                     <a
-                        href="https://www.linkedin.com/in/vmisi20/"
+                        href="https://www.linkedin.com/in/mihalyvargadev/"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors group"
                     >
                         <LinkedinIcon className="w-5 h-5 group-hover:scale-110 transition-transform"/>
-                        <span className="text-sm">vmisi20</span>
+                        <span className="text-sm">mihalyvargadev</span>
                     </a>
                 </div>
 

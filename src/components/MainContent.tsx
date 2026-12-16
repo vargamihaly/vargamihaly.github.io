@@ -70,38 +70,38 @@ const projects = [
 
 const experiences = [
   {
-    title: "Senior .NET Developer",
+    title: "Senior Software Engineer",
     company: "HEITEC Hungary Kft.",
     period: "Jan 2026 - Present",
-    description: "External backend developer for SparePartsNow, a distributed B2B e-commerce platform. Building and operating cloud-native .NET 10 services on Azure — Durable Functions orchestrations, ASP.NET Core APIs, EF Core / Azure SQL — with responsibility for the end-to-end integrity of long-running, data-heavy workflows and for production reliability across the platform",
-    technologies: ["Azure Durable Functions", "Azure", "Pulumi", ".NET 10", "C#", "TypeScript", "Azure Databricks", "Python", "Azure DevOps", "Azure SQL"],
+    description: "External backend developer for SparePartsNow, a distributed B2B e-commerce platform. Building and operating cloud-native .NET 10 services on Azure — Durable Functions orchestrations, ASP.NET Core APIs, EF Core / Azure SQL — with responsibility for the end-to-end integrity of long-running, data-heavy workflows and for production reliability across the platform. Working in an AI-first workflow with Claude Code integrated into Azure DevOps: automated AI review on every pull request, reusable agent skills and guardrails for AI-written code.",
+    technologies: ["Azure Durable Functions", "Azure", "Pulumi", ".NET 10", "C#", "TypeScript", "Azure Databricks", "Python", "Azure DevOps", "Azure SQL", "Claude Code"],
   },
   {
-    title: ".NET Developer",
-    company: "Blackbelt Technology Kft.",
+    title: "Senior Software Engineer",
+    company: "BlackBelt Technology Kft.",
     period: "Sep 2021 - Jan 2026",
-    description: "Developing enterprise-level applications using ASP.NET MVC, Web APIs, and Entity Framework Core. Implementing message queuing solutions with RabbitMQ.",
-    technologies: ["ASP.NET MVC", ".NET Web APIs", "EF Core", "RabbitMQ", "WPF", "NUnit"],
+    description: "Client: ELPRO-BUCHS AG (Switzerland) — a platform for monitoring, auditing and alarming on sensor data. Built new web applications and modernized legacy systems in an international SAFe team, migrated authentication to OpenID Connect / OAuth 2.0, and designed and built the Keycloak-based authorization service for identities, groups and permissions — from architecture and data model to APIs and parts of the React UI.",
+    technologies: [".NET 8", "C#", "React", "Keycloak", "OAuth 2.0 / OIDC", "RabbitMQ", "MSSQL", "MongoDB", "Azure", "WPF"],
   },
   {
-    title: ".NET Trainer",
+    title: ".NET Instructor",
     company: "Soter-Line Educational Center",
-    period: "Sep 2022 - Present",
+    period: "Sep 2022 - Sep 2023",
     description: "Designing and instructing comprehensive courses on .NET development and software engineering, with emphasis on design patterns and best practices.",
     technologies: [".NET", "Design Patterns", "Software Architecture"],
   },
   {
-    title: "C# Software Developer",
+    title: "Software Development Engineer",
     company: "Evosoft Hungary Kft.",
-    period: "Jun 2018 - Jan 2026",
-    description: "Full-stack C# development including solution architecture, debugging, troubleshooting, and comprehensive testing. Building desktop applications with WPF using MVVM pattern.",
-    technologies: ["C#", "WPF", "MVVM", "MSSQL", "WCF", "NUnit"],
+    period: "Jun 2018 - Sep 2021",
+    description: "Test-Infrastructure team of 8 building UI test automation tooling for Siemens TIA Portal. Built a WPF/MVVM recorder that captures UI controls via Microsoft Active Accessibility (MSAA) so testers can compose complex UI functional tests, and the C# interpreter that executes the XML-defined test scenarios against the TIA Portal UI. Maintained the WPF/WCF test-scenario editor and .NET Web API services.",
+    technologies: ["C#", "WPF", "MVVM", "WCF", "MSAA", "MSSQL", "NUnit"],
   },
   {
     title: "Software Test Automation Engineer",
     company: "Evosoft Hungary Kft.",
     period: "Feb 2017 - Jun 2018",
-    description: "Developed and maintained automated test suites. Managed test environments and maintained test cases for quality assurance.",
+    description: "Improved the existing automation environment and designed new automated tests for Siemens TIA Portal, used worldwide. Built and maintained the test environment for its integration and smoke tests.",
     technologies: ["PowerShell", "Batch", "Test Automation"],
   },
   {
@@ -117,25 +117,25 @@ const education = [
   {
     title: "Computer Scientist (BSc)",
     institution: "University of Nyíregyháza",
-    period: "2011 - 2013",
+    period: "2010 - 2014",
     isCertification: false,
   },
   {
     title: "ISTQB Foundation Level",
     institution: "ISTQB",
-    period: "Certification",
+    period: "2018",
     isCertification: true,
   },
   {
-    title: "Programming in C# — Exam 70-483",
-    institution: "Professional Certification",
-    period: "2018 - 2023",
-    isCertification: true,
+    title: "Programming in C# (70-483)",
+    institution: "Course",
+    period: "2019",
+    isCertification: false,
   },
   {
     title: "Secure Desktop Application Development in C#",
-    institution: "Professional Certification",
-    period: "2018 - 2023",
+    institution: "SCADEMY",
+    period: "2020",
     isCertification: true,
   },
 ];
@@ -157,10 +157,10 @@ export function MainContent() {
           Hi 👋, I'm Mihály Varga
         </h2>
         <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl mb-6">
-          I'm a seasoned Senior Software Engineer specializing in Microsoft technologies and Azure solutions 💻. 
-          With a strong foundation in C#, .NET 10, and Entity Framework, I focus on creating robust web and 
-          desktop applications. My expertise extends to developing RESTful APIs and implementing scalable cloud 
-          services, constantly driven by best software design and development practices 🚀.
+          I'm a senior software engineer with 10+ years in software — from QA and test automation to building
+          cloud-native .NET systems on Azure. I care about clean architecture and DDD, secure-by-design software
+          (identity, authorization), and systems that stay reliable in production. I'm currently deepening my
+          focus on application security.
         </p>
         
         <div className="flex flex-wrap gap-3">
